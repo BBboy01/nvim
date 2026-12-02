@@ -41,6 +41,7 @@ return {
         'regex',
         'html',
         'jsdoc',
+        'java',
         'javascript',
         'typescript',
         'tsx',
