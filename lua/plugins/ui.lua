@@ -16,8 +16,6 @@ return {
     event = 'VeryLazy',
     keys = {
       { 'te', '<Cmd>tabedit<CR>', desc = 'Create a new tab' },
-      { 'gt', '<Cmd>BufferLineCycleNext<CR>', desc = 'Next buffer' },
-      { 'gT', '<Cmd>BufferLineCyclePrev<CR>', desc = 'Prev buffer' },
       { 'to', '<Cmd>tabonly<CR>', desc = 'Delete other buffers' },
       { 'ts', '<Cmd>BufferLinePick<CR>', desc = 'Pick buffers' },
     },

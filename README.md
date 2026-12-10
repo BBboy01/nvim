@@ -16,3 +16,4 @@
 
 - External changes to loaded files are detected by Neovim's native file watchers and automatically reloaded when the buffer has no unsaved changes. Local unsaved edits are not overwritten; no focus change or manual `:checktime` is needed.
 - Yanked text and text pasted with `p` / `P` briefly use the `IncSearch` highlight for 150 ms, via `TextYankPost`, `TextPutPost`, and `vim.hl.hl_op()`.
+- In Normal mode, `,` repeats the last cursor motion, including Treewalker moves. This replaces the default behavior of repeating the last `f`, `t`, `F`, or `T` motion in the opposite direction.

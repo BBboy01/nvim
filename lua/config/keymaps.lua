@@ -2,8 +2,7 @@ local map = vim.keymap.set
 
 -- Editing
 map('n', 'x', '"_x', { desc = 'Delete character without yanking' })
-map('x', 'p', [["_dP]], { desc = 'Paste without overwriting the register' })
-map('n', 'dw', 'vb"_d', { desc = 'Delete previous word without yanking' })
+map('x', 'p', 'P', { desc = 'Paste without overwriting the register' })
 map('n', '+', '<C-a>', { desc = 'Increment number' })
 map('n', '-', '<C-x>', { desc = 'Decrement number' })
 map({ 'i', 'n' }, '<Esc>', '<Cmd>noh<CR><Esc>', { desc = 'Escape and clear search highlight' })

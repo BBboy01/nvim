@@ -1,5 +1,24 @@
 local group = vim.api.nvim_create_augroup('hyber', { clear = true })
 
+local last_motion
+vim.api.nvim_create_autocmd('CmdAtom', {
+  group = group,
+  callback = function(event)
+    local motion = event.data.moved or event.match == 'motion'
+    if motion and not (event.data.changed or event.data.lhs == ',') then
+      last_motion = event.data
+    end
+  end,
+})
+
+vim.keymap.set('n', ',', function()
+  vim.schedule(function()
+    if last_motion then
+      vim.api.nvim_feedkeys(last_motion.keys or last_motion.lhs, last_motion.keys and 'n' or 'm', false)
+    end
+  end)
+end, { desc = 'Repeat last motion' })
+
 -- Highlight copied and pasted text.
 vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = group,
