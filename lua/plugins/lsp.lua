@@ -202,7 +202,7 @@ return {
             return server
           end)
           :filter(function(server)
-            return not server == 'stylelint_lsp'
+            return server ~= 'stylelint_lsp'
           end)
           :totable(),
       })

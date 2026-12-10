@@ -53,7 +53,7 @@ local function search_web(query)
   if query == '' then
     return
   end
-  vim.ui.open(('https://www.google.com/search?q=%s'):format(vim.uri_encode(query)))
+  vim.ui.open(('https://www.google.com/search?q=%s'):format(vim.uri.encode(query)))
 end
 
 map('n', 'gX', function()
