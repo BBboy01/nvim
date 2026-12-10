@@ -1,17 +1,7 @@
 local group = vim.api.nvim_create_augroup('hyber', { clear = true })
 
--- Check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
-  group = group,
-  callback = function()
-    if vim.o.buftype ~= 'nofile' then
-      vim.cmd('checktime')
-    end
-  end,
-})
-
--- Highlight on yank
-vim.api.nvim_create_autocmd('TextYankPost', {
+-- Highlight copied and pasted text.
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = group,
   callback = function()
     vim.hl.hl_op()

@@ -33,6 +33,7 @@ opt.wildignore:append({ '*/node_modules/*' })
 opt.completeopt = { 'menu', 'menuone', 'fuzzy', 'popup', 'noinsert', 'noselect' }
 
 -- Files and history
+opt.autoread = true -- Reload unmodified buffers when files change on disk.
 opt.sessionoptions = { 'buffers', 'curdir', 'tabpages', 'winsize', 'help', 'globals', 'skiprtp', 'folds' }
 opt.writebackup = false -- Do not create a backup while writing.
 opt.swapfile = false -- Avoid swap files for this local configuration.
