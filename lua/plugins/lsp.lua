@@ -313,9 +313,6 @@ return {
       rename = {
         in_select = false,
       },
-      beacon = {
-        enable = false,
-      },
     },
   },
 }
