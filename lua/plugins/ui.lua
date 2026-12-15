@@ -145,6 +145,12 @@ return {
             { 'location', padding = { left = 0, right = 1 } },
             { 'progress', separator = ' ', padding = { left = 0, right = 1 }, color = { fg = colors.cyan } },
             { 'lsp_status', color = { fg = colors.violet } },
+            {
+              function()
+                return (vim.ui.progress_status():gsub('%%', '%%%%'))
+              end,
+              color = { fg = colors.violet },
+            },
           },
         },
       }
@@ -157,6 +163,7 @@ return {
   {
     'folke/noice.nvim',
     event = 'VeryLazy',
+    enabled = false,
     opts = {
       lsp = {
         override = {

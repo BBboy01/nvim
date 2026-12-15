@@ -59,6 +59,7 @@ return {
       keymap = {
         ['<C-k>'] = { 'show' },
       },
+      signature = { enabled = true },
       completion = {
         menu = {
           draw = {

@@ -55,28 +55,6 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
--- close some filetypes with <q>
-vim.api.nvim_create_autocmd('FileType', {
-  group = group,
-  pattern = {
-    'PlenaryTestPopup',
-    'help',
-    'man',
-    'notify',
-    'qf',
-    'spectre_panel',
-    'startuptime',
-    'tsplayground',
-    'neotest-output',
-    'checkhealth',
-    'dbout',
-  },
-  callback = function(event)
-    vim.bo[event.buf].buflisted = false
-    vim.keymap.set('n', 'q', '<Cmd>close<CR>', { buffer = event.buf, desc = 'Quit buffer' })
-  end,
-})
-
 -- Auto create dir when saving a file, in case some intermediate directory does not exist
 vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
   group = group,
