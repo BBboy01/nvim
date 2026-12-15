@@ -66,7 +66,7 @@ opt.listchars = { tab = '» ', nbsp = '+', trail = '·', extends = '→', preced
 opt.fillchars = { foldopen = '', foldclose = '', fold = ' ', foldsep = ' ', diff = '╱', eob = ' ' }
 
 -- For floating cmdline and messages
-opt.messagesopt:append('maxheight:50,timeout:5000')
+opt.messagesopt:append('timeout:3000')
 require('vim._core.ui2').enable({
   enable = true,
   msg = {
@@ -83,7 +83,7 @@ require('vim._core.ui2').enable({
       list_cmd = 'pager',
       lua_error = 'pager',
       lua_print = 'msg',
-      progress = 'pager',
+      progress = 'msg',
       rpc_error = 'pager',
       quickfix = 'msg',
       search_cmd = 'cmd',
@@ -96,7 +96,6 @@ require('vim._core.ui2').enable({
       verbose = 'pager',
       wildlist = 'cmd',
       wmsg = 'msg',
-      typed_cmd = 'cmd',
     },
     dialog = { height = 0.5 },
     pager = { height = 0.5 },

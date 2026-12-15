@@ -62,6 +62,7 @@ return {
 
       local opts = {
         options = {
+          refresh = { statusline = 100 },
           disabled_filetypes = { statusline = { 'dashboard' } },
           component_separators = '',
           section_separators = '',
