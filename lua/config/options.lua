@@ -65,7 +65,7 @@ opt.list = true -- Make invisible whitespace inspectable.
 opt.listchars = { tab = '» ', nbsp = '+', trail = '·', extends = '→', precedes = '←' }
 opt.fillchars = { foldopen = '', foldclose = '', fold = ' ', foldsep = ' ', diff = '╱', eob = ' ' }
 
--- For floating cmdline and messages
+-- For cmdline and messages
 opt.messagesopt:append('timeout:3000')
 require('vim._core.ui2').enable({
   enable = true,

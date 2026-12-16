@@ -1,5 +1,57 @@
 local group = vim.api.nvim_create_augroup('hyber', { clear = true })
 
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = group,
+  pattern = 'solarized-osaka',
+  callback = function()
+    local colors = require('solarized-osaka.colors').default
+    vim.api.nvim_set_hl(0, 'LspProgressClient', {
+      fg = colors.blue100,
+      bg = colors.blue900,
+      bold = true,
+    })
+  end,
+})
+
+-- Show LSP work progress through UI2, updating each task in place.
+local lsp_progress = {} ---@type table<string, { message?: string, percentage?: integer }>
+vim.api.nvim_create_autocmd('LspProgress', {
+  group = group,
+  pattern = { 'begin', 'report', 'end' },
+  callback = function(event)
+    local client = vim.lsp.get_client_by_id(event.data.client_id)
+    if not client then
+      return
+    end
+    local token = event.data.params.token
+    local id = ('lsp.%d.%s.%s'):format(client.id, type(token), token)
+    ---@type { kind: string, title?: string, message?: string, percentage?: integer }
+    local value = event.data.params.value
+    local progress = value.kind == 'begin' and {} or lsp_progress[id] or {}
+    progress.message = value.message or progress.message
+    progress.percentage = value.percentage or progress.percentage
+    local finished = value.kind == 'end'
+    local chunks = { { client.name, 'LspProgressClient' } }
+    if finished then
+      chunks[#chunks + 1] = { ' Done', 'DiagnosticOk' }
+    elseif progress.message and progress.message ~= '' then
+      chunks[#chunks + 1] = { ' ' .. progress.message, 'WarningMsg' }
+    end
+    local status = finished and 'success' or 'running'
+    local percentage = not finished and progress.percentage or nil
+    vim.api.nvim_echo(chunks, false, {
+      id = id,
+      kind = 'progress',
+      source = 'vim.lsp',
+      status = status,
+    })
+    vim.api.nvim_exec_autocmds('Progress', {
+      data = { id = id, title = client.name, source = 'vim.lsp', status = status, percent = percentage },
+    })
+    lsp_progress[id] = not finished and progress or nil
+  end,
+})
+
 local last_motion
 vim.api.nvim_create_autocmd('CmdAtom', {
   group = group,
