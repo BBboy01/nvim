@@ -2,11 +2,29 @@
 return {
   {
     'craftzdog/solarized-osaka.nvim',
-    config = function()
+    opts = {
+      ---@param hl table<string, vim.api.keyset.highlight|string>
+      on_highlights = function(hl, colors)
+        hl.StatusLine = { bg = colors.none }
+        hl.StatusLineNC = { bg = colors.none }
+        hl.TabLineFill = { bg = colors.none }
+        hl.StatusLineRemote = { fg = colors.info, bold = true }
+
+        hl.MCursor = { fg = colors.base04, bg = colors.cyan300 }
+        hl.MCursorVisual = { bg = colors.cyan900 }
+        hl.Dimmed = { fg = colors.base01 }
+        hl.Regexp = '@string.regexp'
+        hl.Bold = { bold = true }
+        hl.Italic = { italic = true }
+        hl.BoldItalic = { bold = true, italic = true }
+
+        hl.DiagnosticOk = { fg = colors.green500 }
+        hl.LspProgressClient = { fg = colors.blue100, bg = colors.blue900, bold = true }
+      end,
+    },
+    config = function(_, opts)
+      require('solarized-osaka').setup(opts)
       vim.cmd.colorscheme('solarized-osaka')
-      vim.api.nvim_set_hl(0, 'StatusLine', { bg = 'NONE' })
-      vim.api.nvim_set_hl(0, 'StatusLineNC', { bg = 'NONE' })
-      vim.api.nvim_set_hl(0, 'TabLineFill', { bg = 'NONE' })
     end,
   },
 

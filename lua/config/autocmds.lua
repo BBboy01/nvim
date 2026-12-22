@@ -1,18 +1,5 @@
 local group = vim.api.nvim_create_augroup('hyber', { clear = true })
 
-vim.api.nvim_create_autocmd('ColorScheme', {
-  group = group,
-  pattern = 'solarized-osaka',
-  callback = function()
-    local colors = require('solarized-osaka.colors').default
-    vim.api.nvim_set_hl(0, 'LspProgressClient', {
-      fg = colors.blue100,
-      bg = colors.blue900,
-      bold = true,
-    })
-  end,
-})
-
 -- Show LSP work progress through UI2, updating each task in place.
 local lsp_progress = {} ---@type table<string, { message?: string, percentage?: integer }>
 vim.api.nvim_create_autocmd('LspProgress', {
