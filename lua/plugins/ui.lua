@@ -178,9 +178,6 @@ return {
     end,
   },
 
-  -- ui components
-  { 'MunifTanjim/nui.nvim' },
-
   -- icons
   {
     'nvim-mini/mini.icons',
