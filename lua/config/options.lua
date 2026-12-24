@@ -48,6 +48,7 @@ opt.foldtext = '' -- Render folded lines using the normal fold styling.
 
 -- UI
 opt.laststatus = 3 -- Use one global statusline for all windows.
+opt.statusline = '%=' -- Keep the statusline blank until lualine loads.
 opt.winminwidth = 5 -- Keep inactive windows usable when space is tight.
 opt.termguicolors = true -- Enable 24-bit colors.
 opt.number = true -- Show absolute line numbers.
