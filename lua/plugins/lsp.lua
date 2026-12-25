@@ -74,7 +74,6 @@ return {
               'vue',
             },
             settings = {
-              complete_function_calls = true,
               vtsls = {
                 enableMoveToFileCodeAction = true,
                 autoUseWorkspaceTsdk = true,
@@ -85,12 +84,6 @@ return {
                 },
                 tsserver = {
                   globalPlugins = {
-                    {
-                      name = '@angular/language-server',
-                      location = vim.fn.stdpath('data')
-                        .. '/mason/packages/angular-language-server/node_modules/@angular/language-server',
-                      enableForWorkspaceTypeScriptVersions = true,
-                    },
                     {
                       name = '@vue/typescript-plugin',
                       location = vim.fn.stdpath('data')
@@ -145,11 +138,10 @@ return {
           rust_analyzer = {
             settings = {
               ['rust-analyzer'] = {
-                checkOnSave = {
+                check = {
                   allTargets = false,
                   command = 'clippy',
                   extraArgs = { '--no-deps' },
-                  allFeatures = true,
                 },
                 imports = {
                   granularity = {
@@ -161,7 +153,7 @@ return {
                   buildScripts = {
                     enable = true,
                   },
-                  allFeatures = true,
+                  features = 'all',
                 },
                 procMacro = {
                   enable = true,
@@ -188,6 +180,7 @@ return {
       end
       vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
 
+      vim.lsp.config('*', { capabilities = opts.capabilities })
       for server, config in pairs(opts.servers) do
         vim.lsp.config(server, config)
       end
