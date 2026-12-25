@@ -6,6 +6,7 @@ return {
     cmd = 'LazyDev',
     opts = {
       library = {
+        { path = 'lazy.nvim', words = { 'LazySpec' } },
         { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
         '${3rd}/busted/library',
       },
