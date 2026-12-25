@@ -114,24 +114,12 @@ local opts = {
   -- Enable or disable features when big file detected
   ---@param ctx {buf: number, ft:string}
   setup = function(ctx)
-    if vim.fn.exists(':NoMatchParen') ~= 0 then
-      vim.cmd([[NoMatchParen]])
-    end
-    for k, v in pairs({ foldmethod = 'manual', statuscolumn = '', conceallevel = 0 }) do
-      if k == 'winhighlight' and type(v) == 'table' then
-        local parts = {} ---@type string[]
-        for kk, vv in pairs(v) do
-          if vv ~= '' then
-            parts[#parts + 1] = ('%s:%s'):format(kk, vv)
-          end
-        end
-        v = table.concat(parts, ',')
-      end
-      vim.api.nvim_set_option_value(k, v, { scope = 'local', win = 0 })
-    end
-    vim.b.completion = false
-    vim.b.minianimate_disable = true
-    vim.b.minihipatterns_disable = true
+    vim.b[ctx.buf].matchparen_timeout = 1
+    vim.b[ctx.buf].matchparen_insert_timeout = 1
+    vim.wo[0][0].foldmethod = 'manual'
+    vim.wo[0][0].statuscolumn = ''
+    vim.wo[0][0].conceallevel = 0
+    vim.b[ctx.buf].completion = false
     vim.schedule(function()
       if vim.api.nvim_buf_is_valid(ctx.buf) then
         vim.bo[ctx.buf].syntax = ctx.ft
@@ -143,10 +131,11 @@ vim.filetype.add({
   pattern = {
     ['.*'] = {
       function(path, buf)
-        if not path or not buf or vim.bo[buf].filetype == 'bigfile' then
+        if not path or not buf or buf < 0 or vim.bo[buf].filetype == 'bigfile' then
           return
         end
-        if path ~= vim.fs.normalize(vim.api.nvim_buf_get_name(buf)) then
+        local name = vim.api.nvim_buf_get_name(buf)
+        if path ~= name and vim.uv.fs_realpath(path) ~= name then
           return
         end
         local size = vim.fn.getfsize(path)
