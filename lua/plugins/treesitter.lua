@@ -1,3 +1,12 @@
+local group = vim.api.nvim_create_augroup('hyber_treesitter', {})
+
+local function parser_lang(buf)
+  local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+  if lang and vim.list_contains(require('nvim-treesitter').get_installed('parsers'), lang) then
+    return lang
+  end
+end
+
 ---@type LazySpec
 return {
   {
@@ -72,27 +81,30 @@ return {
     },
     config = function(_, opts)
       local TS = require('nvim-treesitter')
+      TS.setup(opts)
       local installed = TS.get_installed('parsers')
 
       local install = vim.tbl_filter(function(lang)
-        return not vim.tbl_contains(installed, lang)
+        return not vim.list_contains(installed, lang)
       end, opts.ensure_installed)
       if #install > 0 then
-        TS.install(install, { summary = true }):await(function()
-          print('parsers install done')
-        end)
+        TS.install(install, { summary = true }):await(vim.schedule_wrap(function()
+          for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.api.nvim_buf_is_loaded(buf) and vim.list_contains(install, parser_lang(buf)) then
+              vim.api.nvim_exec_autocmds('FileType', { group = group, buf = buf })
+            end
+          end
+        end))
       end
-      TS.setup(opts)
 
       vim.api.nvim_create_autocmd('FileType', {
-        group = vim.api.nvim_create_augroup('hyber_treesitter', {}),
+        group = group,
         callback = function(ev)
-          local lang = vim.treesitter.language.get_lang(ev.match)
-          if lang == nil or (not vim.tbl_contains(installed, lang)) then
+          if not parser_lang(ev.buf) then
             return
           end
 
-          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           pcall(vim.treesitter.start, ev.buf)
         end,
       })
@@ -131,16 +143,11 @@ return {
     config = function(_, opts)
       local TS = require('nvim-treesitter-textobjects')
       TS.setup(opts)
-      local installed = require('nvim-treesitter').get_installed('parsers')
 
       ---@param buf integer
       local attach = function(buf)
-        local ft = vim.bo[buf].filetype
-        local lang = vim.treesitter.language.get_lang(ft)
-        if lang == nil or (not vim.tbl_contains(installed, lang)) then
-          return
-        end
-        if vim.treesitter.query.get(lang, 'textobjects') == nil then
+        local lang = parser_lang(buf)
+        if not lang or not vim.treesitter.query.get(lang, 'textobjects') then
           return
         end
         local moves = vim.tbl_get(opts, 'move', 'keys') ---@type table<string, table<string, string>>
@@ -152,7 +159,7 @@ return {
               vim.keymap.set({ 'n', 'x', 'o' }, key, function()
                 require('nvim-treesitter-textobjects.move')[method](query, 'textobjects')
               end, {
-                buffer = buf,
+                buf = buf,
                 silent = true,
               })
             end
@@ -164,7 +171,7 @@ return {
             vim.keymap.set({ 'x', 'o' }, key, function()
               require('nvim-treesitter-textobjects.select').select_textobject(query, 'textobjects')
             end, {
-              buffer = buf,
+              buf = buf,
               silent = true,
             })
           end
@@ -172,7 +179,7 @@ return {
       end
 
       vim.api.nvim_create_autocmd('FileType', {
-        group = vim.api.nvim_create_augroup('hyber_treesitter_textobjects', { clear = true }),
+        group = group,
         callback = function(ev)
           attach(ev.buf)
         end,
