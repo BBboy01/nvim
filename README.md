@@ -11,6 +11,7 @@
   - [fzf](https://github.com/junegunn/fzf): fuzzy selection
   - [ripgrep](https://github.com/BurntSushi/ripgrep): live grep
   - [fd](https://github.com/sharkdp/fd): find files
+  - A terminal with Kitty graphics support for [native image previews](https://neovim.io/doc/user/lua/#vim.ui.img). PNG files display directly. [ImageMagick](https://imagemagick.org/) converts JPEG, GIF (first frame), and WebP to PNG.
 
 ## Editing behavior
 

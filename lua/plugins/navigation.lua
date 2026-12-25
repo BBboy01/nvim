@@ -71,7 +71,9 @@ return {
     config = function()
       local config = require('fzf-lua.config')
       local actions = require('fzf-lua.actions')
-      local img_previewer = { 'chafa', '{file}', '--format=symbols' }
+      config.defaults.previewers.builtin._ctor = function()
+        return require('config.image_preview')
+      end
 
       config.defaults.keymap.fzf['ctrl-u'] = 'half-page-up'
       config.defaults.keymap.fzf['ctrl-d'] = 'half-page-down'
@@ -99,18 +101,6 @@ return {
             ['alt-h'] = { actions.toggle_hidden },
           },
         },
-        previewers = {
-          builtin = {
-            extensions = {
-              ['png'] = img_previewer,
-              ['jpg'] = img_previewer,
-              ['jpeg'] = img_previewer,
-              ['gif'] = img_previewer,
-              ['webp'] = img_previewer,
-            },
-            ueberzug_scaler = 'fit_contain',
-          },
-        },
         ui_select = function(fzf_opts, items)
           return vim.tbl_deep_extend('force', fzf_opts, {
             prompt = ' ',
@@ -131,9 +121,6 @@ return {
           height = 0.8,
           row = 0.5,
           col = 0.5,
-          preview = {
-            scrollchars = { '┃', '' },
-          },
         },
       })
     end,
