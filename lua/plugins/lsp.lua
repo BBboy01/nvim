@@ -6,7 +6,6 @@ return {
     dependencies = {
       'b0o/schemastore.nvim',
       'mason-org/mason.nvim',
-      'mason-org/mason-lspconfig.nvim',
     },
     opts = function()
       local icons = require('config.icons')
@@ -189,23 +188,31 @@ return {
       end
       vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
 
-      require('mason-lspconfig').setup({
-        automatic_enable = {
-          exclude = {
-            'ts_ls',
-          },
-        },
-        ensure_installed = vim
-          .iter(opts.servers)
-          :map(function(server, server_opts)
-            vim.lsp.config(server, server_opts)
-            return server
-          end)
-          :filter(function(server)
-            return server ~= 'stylelint_lsp'
-          end)
-          :totable(),
-      })
+      for server, config in pairs(opts.servers) do
+        vim.lsp.config(server, config)
+      end
+
+      local registry = require('mason-registry')
+      local function enable_servers(packages)
+        local servers = {}
+        for _, pkg in ipairs(packages) do
+          local server = vim.tbl_get(pkg.spec, 'neovim', 'lspconfig')
+          if server and server ~= 'ts_ls' then
+            table.insert(servers, server)
+          end
+        end
+        if #servers > 0 then
+          vim.lsp.enable(servers)
+        end
+      end
+
+      enable_servers(registry.get_installed_packages())
+      registry:on(
+        'package:install:success',
+        vim.schedule_wrap(function(pkg)
+          enable_servers({ pkg })
+        end)
+      )
     end,
   },
 
@@ -250,15 +257,6 @@ return {
     config = function(_, opts)
       require('mason').setup(opts)
       local mr = require('mason-registry')
-      mr:on('package:install:success', function()
-        vim.defer_fn(function()
-          -- trigger FileType event to possibly load this newly installed LSP server
-          require('lazy.core.handler.event').trigger({
-            event = 'FileType',
-            buf = vim.api.nvim_get_current_buf(),
-          })
-        end, 100)
-      end)
       local function ensure_installed()
         for _, tool in ipairs(opts.ensure_installed) do
           local p = mr.get_package(tool)
