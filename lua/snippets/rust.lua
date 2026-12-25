@@ -1,7 +1,10 @@
+local env = require('luasnip').get_snip_env()
+local s, i, fmta, dl, l = env.s, env.i, env.fmta, env.dl, env.l
+
 local a = s(
   {
     trig = 'a',
-    dsrc = 'assert',
+    desc = 'assert',
   },
   fmta([[assert!(<ends>)]], {
     ends = i(0),
@@ -11,7 +14,7 @@ local a = s(
 local ae = s(
   {
     trig = 'ae',
-    dsrc = 'assert_eq',
+    desc = 'assert_eq',
   },
   fmta([[assert_eq!(<left>, <right>)]], {
     left = i(1),
@@ -22,7 +25,7 @@ local ae = s(
 local bfn = s(
   {
     trig = 'bfn',
-    dsrc = 'bench function',
+    desc = 'bench function',
   },
   fmta(
     [[
@@ -41,11 +44,11 @@ local bfn = s(
 local closure = s(
   {
     trig = 'closure',
-    dsrc = 'closure',
+    desc = 'closure',
   },
   fmta([[|<param>| <param_copy>]], {
     param = i(1),
-    param_copy = d(2, insert_same_with, 1),
+    param_copy = dl(2, l._1, 1),
   })
 )
 
@@ -53,7 +56,7 @@ local closure = s(
 local f = s(
   {
     trig = 'f',
-    dsrc = 'field',
+    desc = 'field',
   },
   fmta([[<ident>: <type>]], {
     ident = i(1, 'foo'),
@@ -64,7 +67,7 @@ local f = s(
 local fmt = s(
   {
     trig = 'fmt',
-    dsrc = 'format!',
+    desc = 'format!',
   },
   fmta([[format!(<ends>)]], {
     ends = i(0),
@@ -74,7 +77,7 @@ local fmt = s(
 local fors = s(
   {
     trig = 'for',
-    dsrc = 'iterate (for ... in ...)',
+    desc = 'iterate (for ... in ...)',
   },
   fmta(
     [[
@@ -93,7 +96,7 @@ local fors = s(
 local fori = s(
   {
     trig = 'fori',
-    dsrc = 'iterate over range (for ... in range)',
+    desc = 'iterate over range (for ... in range)',
   },
   fmta(
     [[
@@ -113,7 +116,7 @@ local fori = s(
 local ifl = s(
   {
     trig = 'ifl',
-    dsrc = 'if let ... statement',
+    desc = 'if let ... statement',
   },
   fmta(
     [[
@@ -132,7 +135,7 @@ local ifl = s(
 local ifls = s(
   {
     trig = 'ifl',
-    dsrc = 'if let Some(...) statement',
+    desc = 'if let Some(...) statement',
   },
   fmta(
     [[
@@ -151,7 +154,7 @@ local ifls = s(
 local impl = s(
   {
     trig = 'impl',
-    dsrc = 'impl Foo {} declaration',
+    desc = 'impl Foo {} declaration',
   },
   fmta(
     [[
@@ -169,7 +172,7 @@ local impl = s(
 local implt = s(
   {
     trig = 'implt',
-    dsrc = 'impl Foo for Bar {} declaration',
+    desc = 'impl Foo for Bar {} declaration',
   },
   fmta(
     [[
@@ -188,7 +191,7 @@ local implt = s(
 local iter = s(
   {
     trig = 'iter',
-    dsrc = 'iterate (for ... in ...)',
+    desc = 'iterate (for ... in ...)',
   },
   fmta(
     [[
@@ -207,7 +210,7 @@ local iter = s(
 local loop = s(
   {
     trig = 'loop',
-    dsrc = 'infinite loop',
+    desc = 'infinite loop',
   },
   fmta(
     [[
@@ -224,7 +227,7 @@ local loop = s(
 local macro = s(
   {
     trig = 'macro',
-    dsrc = 'macro_rules! declaration',
+    desc = 'macro_rules! declaration',
   },
   fmta(
     [[
@@ -247,7 +250,7 @@ local macro = s(
 local main = s(
   {
     trig = 'main',
-    dsrc = 'main function',
+    desc = 'main function',
   },
   fmta(
     [[
@@ -264,7 +267,7 @@ local main = s(
 local p = s(
   {
     trig = 'p',
-    dsrc = 'println!',
+    desc = 'println!',
   },
   fmta([[println!(<ends>)]], {
     ends = i(0),
@@ -274,11 +277,11 @@ local p = s(
 local pd = s(
   {
     trig = 'pd',
-    dsrc = 'debug eprintln! value',
+    desc = 'debug eprintln! value',
   },
   fmta([[eprintln!("<expression_copy> = {:?}", <expression>)]], {
     expression = i(1),
-    expression_copy = d(2, insert_same_with, 1),
+    expression_copy = dl(2, l._1, 1),
   })
 )
 
@@ -286,7 +289,7 @@ local pd = s(
 local pf = s(
   {
     trig = 'pf',
-    dsrc = 'pub field',
+    desc = 'pub field',
   },
   fmta([[pub <ident>: <type>]], {
     ident = i(1, 'foo'),
@@ -297,18 +300,18 @@ local pf = s(
 local ppd = s(
   {
     trig = 'ppd',
-    dsrc = 'debug pretty eprintln! value',
+    desc = 'debug pretty eprintln! value',
   },
   fmta([[eprintln!("<expression_copy> = {:#?}", <expression>)]], {
     expression = i(1),
-    expression_copy = d(2, insert_same_with, 1),
+    expression_copy = dl(2, l._1, 1),
   })
 )
 
 local pr = s(
   {
     trig = 'pr',
-    dsrc = 'print!',
+    desc = 'print!',
   },
   fmta([[print!(<ends>)]], {
     ends = i(0),
@@ -318,7 +321,7 @@ local pr = s(
 local tfn = s(
   {
     trig = 'tfn',
-    dsrc = 'test function',
+    desc = 'test function',
   },
   fmta(
     [[
@@ -337,7 +340,7 @@ local tfn = s(
 local tmod = s(
   {
     trig = 'tmod',
-    dsrc = 'test module',
+    desc = 'test module',
   },
   fmta(
     [[
@@ -358,7 +361,7 @@ local tmod = s(
 local whiles = s(
   {
     trig = 'while',
-    dsrc = 'while loop',
+    desc = 'while loop',
   },
   fmta(
     [[
@@ -376,7 +379,7 @@ local whiles = s(
 local whilel = s(
   {
     trig = 'whilel',
-    dsrc = 'while let ... loop',
+    desc = 'while let ... loop',
   },
   fmta(
     [[
@@ -395,7 +398,7 @@ local whilel = s(
 local whilels = s(
   {
     trig = 'whilels',
-    dsrc = 'while let Some(...) loop',
+    desc = 'while let Some(...) loop',
   },
   fmta(
     [[
@@ -414,7 +417,7 @@ local whilels = s(
 local wrt = s(
   {
     trig = 'wrt',
-    dsrc = 'write! to buffer',
+    desc = 'write! to buffer',
   },
   fmta([[write!(<buffer>, "<ends>")]], {
     buffer = i(1),
@@ -425,7 +428,7 @@ local wrt = s(
 local wrtn = s(
   {
     trig = 'wrtn',
-    dsrc = 'writeln! to buffer',
+    desc = 'writeln! to buffer',
   },
   fmta([[writeln!(<buffer>, "<ends>")]], {
     buffer = i(1),

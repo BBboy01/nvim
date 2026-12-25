@@ -25,11 +25,15 @@ return {
           'rafamadriz/friendly-snippets',
         },
         opts = {
-          history = true,
+          keep_roots = true,
+          link_roots = true,
+          link_children = true,
+          exit_roots = false,
           delete_check_events = 'TextChanged',
         },
-        config = function()
+        config = function(_, opts)
           local ls = require('luasnip')
+          ls.setup(opts)
           ls.filetype_extend('javascript', { 'jsdoc' })
           ls.filetype_extend('typescript', { 'javascript', 'tsdoc' })
           ls.filetype_extend('vue', { 'javascript' })

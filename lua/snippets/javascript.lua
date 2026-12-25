@@ -1,7 +1,11 @@
+local env = require('luasnip').get_snip_env()
+local s, i, c, t = env.s, env.i, env.c, env.t
+local fmt, fmta, dl, l, rep = env.fmt, env.fmta, env.dl, env.l, env.rep
+
 local assert = s(
   {
     trig = 'assert',
-    dsrc = 'console.assert()',
+    desc = 'console.assert()',
   },
   fmta([[console.assert(<ends>)]], {
     ends = i(0),
@@ -11,7 +15,7 @@ local assert = s(
 local defn = s(
   {
     trig = 'defn',
-    dsrc = 'Inserts define() expression',
+    desc = 'Inserts define() expression',
   },
   fmta(
     [[
@@ -21,7 +25,7 @@ local defn = s(
     ]],
     {
       module_ref = i(1),
-      module_var = d(2, insert_same_with, 1),
+      module_var = dl(2, l._1, 1),
       ends = i(0),
     }
   )
@@ -30,7 +34,7 @@ local defn = s(
 local error = s(
   {
     trig = 'error',
-    dsrc = 'console.error()',
+    desc = 'console.error()',
   },
   fmta([[console.error(<ends>)]], {
     ends = i(0),
@@ -40,7 +44,7 @@ local error = s(
 local exportall = s(
   {
     trig = 'exportall',
-    dsrc = "Export statement - export * from 'a'",
+    desc = "Export statement - export * from 'a'",
   },
   fmta(
     [[
@@ -57,7 +61,7 @@ local exportall = s(
 local exportfrom = s(
   {
     trig = 'exportfrom',
-    dsrc = "Export statement - export { b } from 'a'",
+    desc = "Export statement - export { b } from 'a'",
   },
   fmta([[export { <items><ends> } from "<module>";]], {
     items = i(2),
@@ -69,7 +73,7 @@ local exportfrom = s(
 local exportitems = s(
   {
     trig = 'exportitems',
-    dsrc = 'Export statement - export {  b }',
+    desc = 'Export statement - export {  b }',
   },
   fmta([[export { <items><ends> }]], {
     items = i(1),
@@ -80,7 +84,7 @@ local exportitems = s(
 local flow = s(
   {
     trig = 'flow',
-    dsrc = 'Insert @flow annotation',
+    desc = 'Insert @flow annotation',
   },
   fmta([[// @flow<ends>]], {
     ends = i(0),
@@ -90,11 +94,11 @@ local flow = s(
 local fori = s(
   {
     trig = 'fori',
-    dsrc = 'Create iteration loop',
+    desc = 'Create iteration loop',
   },
   fmta(
     [[
-    for (6varkind9 6index9 = 0; 6indexf9 < 6limit9; 6indexf9++)
+    for (6varkind9 6index9 = 0; 6indexf9 < 6limit9; 6indexf9++) {
       6ends9
     }
     ]],
@@ -105,7 +109,7 @@ local fori = s(
       }),
       index = i(2),
       limit = i(3),
-      indexf = f(text_same_with, 2),
+      indexf = rep(2),
       ends = i(0),
     },
     {
@@ -117,7 +121,7 @@ local fori = s(
 local forin = s(
   {
     trig = 'forin',
-    dsrc = 'Iterate (for..in)',
+    desc = 'Iterate (for..in)',
   },
   fmta(
     [[
@@ -131,7 +135,7 @@ local forin = s(
         t({ 'let' }),
         t({ 'var' }),
       }),
-      var = d(3, insert_same_with_and_append, 2, { user_args = { 'Key' } }),
+      var = dl(3, l._1 .. 'Key', 2),
       array = i(2, 'array'),
       ends = i(0),
     }
@@ -141,7 +145,7 @@ local forin = s(
 local forof = s(
   {
     trig = 'forof',
-    dsrc = 'Iterate (for..of)',
+    desc = 'Iterate (for..of)',
   },
   fmta(
     [[
@@ -155,7 +159,7 @@ local forof = s(
         t({ 'let' }),
         t({ 'var' }),
       }),
-      var = d(3, insert_same_with_and_append, 2, { user_args = { 'Element' } }),
+      var = dl(3, l._1 .. 'Element', 2),
       array = i(2, 'array'),
       ends = i(0),
     }
@@ -165,7 +169,7 @@ local forof = s(
 local importdefault = s(
   {
     trig = 'importdefault',
-    dsrc = "Import statement - import b from 'a'",
+    desc = "Import statement - import b from 'a'",
   },
   fmta(
     [[
@@ -173,7 +177,7 @@ local importdefault = s(
     <ends>
     ]],
     {
-      item = d(2, insert_same_with_last_path, 1),
+      item = dl(2, l._1:match('[^/]+$'), 1),
       module = i(1),
       ends = i(0),
     }
@@ -183,7 +187,7 @@ local importdefault = s(
 local importitems = s(
   {
     trig = 'importitem',
-    dsrc = "Import statement - import { b } from 'a'",
+    desc = "Import statement - import { b } from 'a'",
   },
   fmta([[import { <item><ends> } from "<module>";]], {
     item = i(2),
@@ -195,7 +199,7 @@ local importitems = s(
 local importns = s(
   {
     trig = 'importns',
-    dsrc = "Import statement - import * as b from 'a'",
+    desc = "Import statement - import * as b from 'a'",
   },
   fmta(
     [[
@@ -203,7 +207,7 @@ local importns = s(
     <ends>
     ]],
     {
-      item = d(2, insert_same_with, 1),
+      item = dl(2, l._1, 1),
       module = i(1),
       ends = i(0),
     }
@@ -213,7 +217,7 @@ local importns = s(
 local info = s(
   {
     trig = 'info',
-    dsrc = 'console.info()',
+    desc = 'console.info()',
   },
   fmta([[console.info(<ends>)]], {
     ends = i(0),
@@ -223,7 +227,7 @@ local info = s(
 local itar = s(
   {
     trig = 'itar',
-    dsrc = 'Iterate elements of array',
+    desc = 'Iterate elements of array',
   },
   fmta(
     [[
@@ -239,9 +243,9 @@ local itar = s(
       }),
       index = i(2, 'i'),
       array = i(3, 'array'),
-      indexf = f(text_same_with, 2),
-      element = d(5, insert_same_with_and_append, 3, { user_args = { 'Element' } }),
-      arrayf = f(text_same_with, 3),
+      indexf = rep(2),
+      element = dl(5, l._1 .. 'Element', 3),
+      arrayf = rep(3),
       varkind2 = c(4, {
         t({ 'const' }),
         t({ 'let' }),
@@ -258,7 +262,7 @@ local itar = s(
 local iter = s(
   {
     trig = 'iter',
-    dsrc = 'Iterate (for..of)',
+    desc = 'Iterate (for..of)',
   },
   fmta(
     [[
@@ -272,7 +276,7 @@ local iter = s(
         t({ 'let' }),
         t({ 'var' }),
       }),
-      var = d(3, insert_same_with_and_append, 2, { user_args = { 'Element' } }),
+      var = dl(3, l._1 .. 'Element', 2),
       array = i(2, 'array'),
       ends = i(0),
     }
@@ -282,7 +286,7 @@ local iter = s(
 local itera = s(
   {
     trig = 'itera',
-    dsrc = 'Iterate (for await..of)',
+    desc = 'Iterate (for await..of)',
   },
   fmta(
     [[
@@ -296,7 +300,7 @@ local itera = s(
         t({ 'let' }),
         t({ 'var' }),
       }),
-      var = d(3, insert_same_with_and_append, 2, { user_args = { 'Element' } }),
+      var = dl(3, l._1 .. 'Element', 2),
       array = i(2, 'array'),
       ends = i(0),
     }
@@ -306,7 +310,7 @@ local itera = s(
 local itin = s(
   {
     trig = 'itin',
-    dsrc = 'Iterate (for..in)',
+    desc = 'Iterate (for..in)',
   },
   fmta(
     [[
@@ -320,7 +324,7 @@ local itin = s(
         t({ 'let' }),
         t({ 'var' }),
       }),
-      var = d(3, insert_same_with_and_append, 2, { user_args = { 'Key' } }),
+      var = dl(3, l._1 .. 'Key', 2),
       array = i(2, 'array'),
       ends = i(0),
     }
@@ -330,7 +334,7 @@ local itin = s(
 local log = s(
   {
     trig = 'log',
-    dsrc = 'console.log()',
+    desc = 'console.log()',
   },
   fmta([[console.log(<ends>)]], {
     ends = i(0),
@@ -339,7 +343,7 @@ local log = s(
 
 local moduleexports = s({
   trig = 'moduleexports',
-  dsrc = 'Export statement - module.exports = a',
+  desc = 'Export statement - module.exports = a',
 }, {
   t('module.exports = '),
 })
@@ -348,7 +352,7 @@ local moduleexports = s({
 local ref = s(
   {
     trig = 'ref',
-    dsrc = 'Inserts reference path comment',
+    desc = 'Inserts reference path comment',
   },
   fmt(
     [[
@@ -365,7 +369,7 @@ local ref = s(
 local ritar = s(
   {
     trig = 'ritar',
-    dsrc = 'Iterate elements of array in reverse order',
+    desc = 'Iterate elements of array in reverse order',
   },
   fmta(
     [[
@@ -381,9 +385,9 @@ local ritar = s(
       }),
       index = i(2, 'i'),
       array = i(3, 'array'),
-      indexf = f(text_same_with, 2),
-      element = d(5, insert_same_with_and_append, 3, { user_args = { 'Element' } }),
-      arrayf = f(text_same_with, 3),
+      indexf = rep(2),
+      element = dl(5, l._1 .. 'Element', 3),
+      arrayf = rep(3),
       varkind2 = c(4, {
         t({ 'const' }),
         t({ 'let' }),
@@ -400,7 +404,7 @@ local ritar = s(
 local trace = s(
   {
     trig = 'trace',
-    dsrc = 'console.trace()',
+    desc = 'console.trace()',
   },
   fmta([[console.trace(<ends>)]], {
     ends = i(0),
@@ -410,7 +414,7 @@ local trace = s(
 local us = s(
   {
     trig = 'us',
-    dsrc = "Inserts 'use strict' statement",
+    desc = "Inserts 'use strict' statement",
   },
   fmta(
     [[
@@ -426,7 +430,7 @@ local us = s(
 local warn = s(
   {
     trig = 'warn',
-    dsrc = 'console.warn()',
+    desc = 'console.warn()',
   },
   fmta([[console.warn(<ends>)]], {
     ends = i(0),

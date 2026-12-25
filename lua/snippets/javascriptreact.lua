@@ -1,3 +1,6 @@
+local env = require('luasnip').get_snip_env()
+local s, sn, i, d, fmt, fmta = env.s, env.sn, env.i, env.d, env.fmt, env.fmta
+
 local insert_capitalize = function(args)
   local text = args[1][1]
   local placeholder = text:sub(1, 1):upper() .. text:sub(2)
@@ -9,7 +12,7 @@ end
 local lazyImport = s(
   {
     trig = 'lazyImport',
-    dsrc = "const Component = lazy(() => import('path'))",
+    desc = "const Component = lazy(() => import('path'))",
   },
   fmt([[const {name} = lazy(() => import('{path}'))]], {
     name = i(1),
@@ -20,10 +23,10 @@ local lazyImport = s(
 local useCallback = s(
   {
     trig = 'useCallback',
-    dsrc = 'const name = useCallback(() => {}, [])',
+    desc = 'const name = useCallback(() => {}, [])',
   },
   fmta(
-    [[[
+    [[
     const 6cachedFn9 = useCallback(() => {
       6ends9
     }, [])
@@ -41,7 +44,7 @@ local useCallback = s(
 local useContext = s(
   {
     trig = 'useContext',
-    dsrc = 'const value = useContext(context)',
+    desc = 'const value = useContext(context)',
   },
   fmta([[const <value> = useContext(<context>)]], {
     value = i(1),
@@ -52,7 +55,7 @@ local useContext = s(
 local useEffect = s(
   {
     trig = 'useEffect',
-    dsrc = 'useEffect(() => {}, [])',
+    desc = 'useEffect(() => {}, [])',
   },
   fmta(
     [[
@@ -72,7 +75,7 @@ local useEffect = s(
 local useLayoutEffect = s(
   {
     trig = 'useLayoutEffect',
-    dsrc = 'useLayoutEffect(() => {}, [])',
+    desc = 'useLayoutEffect(() => {}, [])',
   },
   fmta(
     [[
@@ -92,7 +95,7 @@ local useLayoutEffect = s(
 local useMemo = s(
   {
     trig = 'useMemo',
-    dsrc = 'const cachedValue = useMemo(() => {}, [])',
+    desc = 'const cachedValue = useMemo(() => {}, [])',
   },
   fmta(
     [[
@@ -113,7 +116,7 @@ local useMemo = s(
 local useReducer = s(
   {
     trig = 'useReducer',
-    dsrc = 'const [state, dispatch] = useReducer(params)',
+    desc = 'const [state, dispatch] = useReducer(params)',
   },
   fmta(
     [[
@@ -130,7 +133,7 @@ local useReducer = s(
 local useRef = s(
   {
     trig = 'useRef',
-    dsrc = 'const ref = useRef(initialValue)',
+    desc = 'const ref = useRef(initialValue)',
   },
   fmta([[const <ref> = useRef(<initialValue>)]], {
     ref = i(1),
@@ -141,7 +144,7 @@ local useRef = s(
 local useState = s(
   {
     trig = 'useState',
-    dsrc = 'const [state, setState] = useState()',
+    desc = 'const [state, setState] = useState()',
   },
   fmta([[const [<state>, set<State>] = useState(<ends>)]], {
     state = i(1),
