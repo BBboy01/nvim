@@ -212,7 +212,7 @@ return {
     'brenoprata10/nvim-highlight-colors',
     event = 'BufReadPre',
     opts = {
-      exclude = { 'lazy', 'mason' },
+      exclude_filetypes = { 'lazy', 'mason' },
     },
   },
 

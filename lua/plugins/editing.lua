@@ -11,7 +11,6 @@ return {
         { opts.mappings.add, desc = 'Add surrounding' },
         { opts.mappings.delete, desc = 'Delete surrounding' },
         { opts.mappings.replace, desc = 'Replace surrounding' },
-        { opts.mappings.update_n_lines, desc = 'Update `MiniSurround.config.n_lines`' },
       }
       mappings = vim.tbl_filter(function(m)
         return m[1] and #m[1] > 0
@@ -63,7 +62,7 @@ return {
       local function map(key, dir, buffer)
         vim.keymap.set('n', key, function()
           require('illuminate')['goto_' .. dir .. '_reference'](false)
-        end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. ' Reference', buffer = buffer })
+        end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. ' Reference', buf = buffer })
       end
 
       map(']]', 'next')
